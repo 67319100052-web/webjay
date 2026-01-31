@@ -1,0 +1,136 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A vibrant spread of various Thai dishes.",
+      "imageUrl": "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0aGFpJTIwZm9vZHxlbnwwfHx8fDE3Njk2ODM1Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thai food"
+    },
+    {
+      "id": "restaurant-1",
+      "description": "The exterior of a modern Thai restaurant.",
+      "imageUrl": "https://images.unsplash.com/photo-1517142099008-c2eb9227b575?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50JTIwZnJvbnR8ZW58MHx8fHwxNzY5NzEzMjQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant front"
+    },
+    {
+      "id": "restaurant-2",
+      "description": "A cozy, well-lit restaurant interior.",
+      "imageUrl": "https://images.unsplash.com/photo-1526069631228-723c945bea6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY5NzUyNzc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "restaurant-3",
+      "description": "A street food stall in Thailand.",
+      "imageUrl": "https://images.unsplash.com/photo-1619683815335-2b5b130a1baf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzdHJlZXQlMjBmb29kfGVufDB8fHx8MTc2OTY5MTEyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "street food"
+    },
+    {
+      "id": "restaurant-4",
+      "description": "A classic Thai restaurant with traditional decor.",
+      "imageUrl": "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0aGFpJTIwcmVzdGF1cmFudHxlbnwwfHx8fDE3Njk3MDY5MDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "thai restaurant"
+    },
+    {
+      "id": "food-1",
+      "description": "A plate of delicious Pad Thai.",
+      "imageUrl": "https://images.unsplash.com/photo-1707546944460-dda9069b9c1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYWQlMjB0aGFpfGVufDB8fHx8MTc2OTcwNjkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pad thai"
+    },
+    {
+      "id": "food-2",
+      "description": "A bowl of spicy Tom Yum Goong.",
+      "imageUrl": "https://images.unsplash.com/photo-1628428798909-75a2d42a557e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0b20lMjB5dW18ZW58MHx8fHwxNzY5NzA2OTA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tom yum"
+    },
+    {
+      "id": "food-3",
+      "description": "A bowl of rich green curry.",
+      "imageUrl": "https://images.unsplash.com/photo-1707056924965-2c687206af67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxncmVlbiUyMGN1cnJ5fGVufDB8fHx8MTc2OTY4OTc1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green curry"
+    },
+    {
+      "id": "food-4",
+      "description": "A plate of mango sticky rice.",
+      "imageUrl": "https://images.unsplash.com/photo-1705234384751-84081009588e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtYW5nbyUyMHN0aWNreSUyMHJpY2V8ZW58MHx8fHwxNzY5Njg5NzUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mango sticky rice"
+    },
+    {
+      "id": "food-5",
+      "description": "A bowl of rich Massaman curry with chicken.",
+      "imageUrl": "https://images.unsplash.com/photo-1672933036331-e27ffae157bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYXNzYW1hbiUyMGN1cnJ5fGVufDB8fHx8MTc2OTcwNjkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "massaman curry"
+    },
+    {
+      "id": "food-6",
+      "description": "Crispy fried spring rolls with a dipping sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1679310290259-78d9eaa32700?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcHJpbmclMjByb2xsc3xlbnwwfHx8fDE3Njk3MDE0MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spring rolls"
+    },
+    {
+      "id": "food-7",
+      "description": "Grilled chicken satay skewers with peanut sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1583917092303-dd00e56b3049?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaGlja2VuJTIwc2F0YXl8ZW58MHx8fHwxNzY5NzY0MTYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chicken satay"
+    },
+    {
+      "id": "food-8",
+      "description": "A plate of Pad See Ew noodles with pork.",
+      "imageUrl": "https://picsum.photos/seed/food8/400/300",
+      "imageHint": "pad see ew"
+    },
+    {
+      "id": "food-9",
+      "description": "A bowl of Northern Thai noodle curry, Khao Soi.",
+      "imageUrl": "https://images.unsplash.com/photo-1675150303909-1bb94e33132f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxraGFvJTIwc29pfGVufDB8fHx8MTc2OTcwNjkwOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "khao soi"
+    },
+    {
+      "id": "food-10",
+      "description": "Spicy Thai minced pork salad, Larb Moo.",
+      "imageUrl": "https://picsum.photos/seed/food10/400/300",
+      "imageHint": "larb moo"
+    },
+    {
+      "id": "map-placeholder",
+      "description": "A map showing a delivery route.",
+      "imageUrl": "https://images.unsplash.com/photo-1581922819941-6ab31ab79afc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2OTc1ODM2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    },
+    {
+      "id": "food-11",
+      "description": "A bowl of Thai boat noodles.",
+      "imageUrl": "https://picsum.photos/seed/food11/400/300",
+      "imageHint": "boat noodles"
+    },
+    {
+      "id": "food-12",
+      "description": "A plate of Thai crab fried rice.",
+      "imageUrl": "https://images.unsplash.com/photo-1583068402014-4466b6c9756d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmFiJTIwZnJpZWQlMjByaWNlfGVufDB8fHx8MTc2OTc2NDc3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crab fried rice"
+    },
+    {
+      "id": "food-13",
+      "description": "A plate of Pad Kaprao with crispy pork.",
+      "imageUrl": "https://images.unsplash.com/photo-1621515554656-3da68ba128b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwYWQlMjBrYXByYW98ZW58MHx8fHwxNzY5NzY0Nzc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pad kaprao"
+    },
+    {
+      "id": "food-14",
+      "description": "A Thai-style crab omelette.",
+      "imageUrl": "https://images.unsplash.com/photo-1755397271668-bc7e4d64d6c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjcmFiJTIwb21lbGV0dGV8ZW58MHx8fHwxNzY5NzY0Nzc4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crab omelette"
+    },
+    {
+      "id": "food-15",
+      "description": "Fried fish with fish sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1661939252817-ebb73304f4c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmcmllZCUyMGZpc2h8ZW58MHx8fHwxNzY5NzY1NjgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fried fish"
+    },
+    {
+      "id": "food-16",
+      "description": "Grilled river prawns.",
+      "imageUrl": "https://images.unsplash.com/photo-1759271082074-6cde09f86550?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxncmlsbGVkJTIwcHJhd25zfGVufDB8fHx8MTc2OTc2NTY4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "grilled prawns"
+    }
+  ]
+}

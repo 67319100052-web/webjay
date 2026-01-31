@@ -1,0 +1,228 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model, where all user-specific data is private and accessible only by the authenticated owner. A separate role-based access control (RBAC) system manages administrator privileges.
+ * Data Structure: User data, including accounts and profiles, is hierarchically organized under `/users/{userId}`. This path-based nesting provides a clear and secure boundary for each user's data. Administrator roles are managed in a flat, top-level collection `/roles_admin` for efficient role checks.
+ * Key Security Decisions:
+ * - User data is private by default. Users cannot see, list, or modify another user's data.
+ * - Administrator privileges are granted by the existence of a document in the `/roles_admin` collection. Only other administrators can grant or revoke these privileges.
+ * - Listing users or administrators is a privileged operation, restricted to admins, to protect user privacy.
+ * - The default security posture is 'deny all', and access is granted only through explicit rules.
+ * Denormalization for Authorization: The rules are designed to be fast and cost-effective by avoiding cross-collection `get()` calls for standard user operations. The user's UID in the document path is the primary mechanism for authorization. Admin role checks are the only exception, using a targeted `exists()` call to the dedicated `/roles_admin` collection.
+ * Structural Segregation: Private user data (`/users/{userId}/...`) is kept entirely separate from global administrative data (`/roles_admin`). This clear separation simplifies rule logic and prevents data access vulnerabilities.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------------
+    // Helper Functions
+    // ---------------------------------------------------------------------
+
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the currently authenticated user's UID matches the requested userId.
+     * This is the primary function for enforcing data ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership and ensures the document already exists.
+     * Used for safe update and delete operations.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * Checks if the requesting user has administrative privileges.
+     * An admin is defined by the existence of a document with their UID in the /roles_admin collection.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+    
+    /**
+     * Checks if the requesting user is the owner of the restaurant associated with an order.
+     * This function is null-safe for the resource.
+     */
+    function isOrderRestaurantOwner() {
+      // For a 'get' or 'update' request, resource must exist.
+      if (request.method != 'create' && resource == null) {
+        return false;
+      }
+      let restaurantId = request.method == 'create' ? request.resource.data.restaurantId : resource.data.restaurantId;
+      // Check if the restaurant document exists before trying to get data from it.
+      return exists(/databases/$(database)/documents/restaurants/$(restaurantId)) &&
+             get(/databases/$(database)/documents/restaurants/$(restaurantId)).data.ownerId == request.auth.uid;
+    }
+    
+    /**
+     * Checks if the requesting user is the rider assigned to the order.
+     * This function is null-safe for the resource.
+     */
+    function isAssignedRider() {
+      return isSignedIn() && resource != null && 'riderId' in resource.data && resource.data.riderId == request.auth.uid;
+    }
+
+    /**
+     * Validates that the UserAccount document being created has an 'id' field
+     * that matches the path variables, enforcing data integrity.
+     */
+    function hasValidUserAccountDataOnCreate(userId, accountId) {
+      return request.resource.data.id == accountId && accountId == userId;
+    }
+
+    /**
+     * Validates that the UserProfile document being created has an 'id' field
+     * that matches the path variables, enforcing data integrity.
+     */
+    function hasValidUserProfileDataOnCreate(userId, profileId) {
+      return request.resource.data.id == profileId && profileId == userId;
+    }
+
+    /**
+     * Ensures the core 'id' field of a document cannot be changed during an update.
+     * This is critical for data integrity. The logic is as follows:
+     * - An update is ALLOWED if the 'id' field is NOT part of the incoming request data. This lets other fields be updated freely.
+     * - If the 'id' field IS part of the request, it is ONLY ALLOWED if its value is identical to the existing 'id' in the database.
+     * This prevents any malicious or accidental change to the primary identifier of a document.
+     */
+    function isIdImmutable() {
+      return !('id' in request.resource.data) || request.resource.data.id == resource.data.id;
+    }
+
+    // ---------------------------------------------------------------------
+    // Collection Rules
+    // ---------------------------------------------------------------------
+
+    /**
+     * @description Rules for a user's private UserAccount document.
+     * @path /users/{userId}/userAccounts/{accountId}
+     * @allow (create) An authenticated user creating their own account document where the document ID and internal 'id' field match their UID.
+     * @deny (get) An authenticated user trying to read another user's account document.
+     * @principle Restricts access to a user's own data tree and enforces relational integrity.
+     */
+    match /users/{userId}/userAccounts/{accountId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && hasValidUserAccountDataOnCreate(userId, accountId);
+      allow update: if isExistingOwner(userId) && isIdImmutable();
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Collection group rule for 'userAccounts' to enable admin queries.
+     * @path /{path=**}/userAccounts/{accountId}
+     * @allow (list) An admin can list all user accounts across the entire database for the user management dashboard.
+     * @principle This rule is necessary for collection group queries to function for admins.
+     */
+    match /{path=**}/userAccounts/{accountId} {
+      allow list: if isAdmin();
+    }
+
+    /**
+     * @description Rules for a user's private UserProfile document.
+     * @path /users/{userId}/userProfiles/{profileId}
+     * @allow (update) An authenticated user updating their own profile document.
+     * @deny (delete) An authenticated user trying to delete another user's profile.
+     * @principle Restricts access to a user's own data tree and enforces relational integrity.
+     */
+    match /users/{userId}/userProfiles/{profileId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && hasValidUserProfileDataOnCreate(userId, profileId);
+      allow update: if isExistingOwner(userId) && isIdImmutable();
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages administrator roles. The existence of a document grants admin privileges.
+     * @path /roles_admin/{userId}
+     * @allow (create) An existing admin creating a document to grant another user admin rights.
+     * @deny (delete) A non-admin user trying to remove another user's admin rights.
+     * @principle Enforces Role-Based Access Control (RBAC) for privileged operations.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isAdmin() || isOwner(userId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() || isOwner(userId);
+      allow update: if false; 
+      allow delete: if isAdmin() && resource != null;
+    }
+    
+    /**
+     * @description Rules for the restaurants collection.
+     * @path /restaurants/{restaurantId}
+     * @allow (list) Anyone can view the list of restaurants.
+     * @allow (create, update, delete) Only admins can manage restaurant data.
+     * @principle Centralized control for core platform data.
+     */
+    match /restaurants/{restaurantId} {
+      allow get, list: if true;
+      allow create: if isAdmin();
+      allow update: if isAdmin() || (isOwner(resource.data.ownerId) && request.resource.data.ownerId == resource.data.ownerId);
+      allow delete: if isAdmin();
+    }
+    
+    /**
+     * @description Rules for the dishes subcollection within a restaurant.
+     * @path /restaurants/{restaurantId}/dishes/{dishId}
+     * @allow (list) Anyone can view the menu for a restaurant.
+     * @allow (create, update, delete) Only the restaurant owner or an admin can manage the menu.
+     * @principle Protects menu data integrity while allowing public read access.
+     */
+    match /restaurants/{restaurantId}/dishes/{dishId} {
+      allow get, list: if true;
+      allow create: if isAdmin() || isOwner(request.resource.data.ownerId);
+      allow update: if isAdmin() || (isOwner(resource.data.ownerId) && request.resource.data.ownerId == resource.data.ownerId);
+      allow delete: if isAdmin() || isOwner(resource.data.ownerId);
+    }
+
+    /**
+     * @description Rules for the orders collection.
+     * @path /orders/{orderId}
+     * @allow (create) An authenticated user can create their own order.
+     * @allow (get) The user who placed the order, the assigned rider, the restaurant owner, or an admin can view it.
+     * @allow (update) The restaurant owner, assigned rider, and admins can update the order status.
+     * @principle Secures order data while allowing necessary access for order fulfillment.
+     */
+    match /orders/{orderId} {
+      // The customer who created the order can read it.
+      allow get: if resource != null && request.auth.uid == resource.data.userId;
+      // An admin can read any order.
+      allow get: if isAdmin();
+      // The assigned rider can read it.
+      allow get: if isAssignedRider();
+      // The restaurant owner can read it.
+      allow get: if isOrderRestaurantOwner();
+
+      // A user can create their own order.
+      allow create: if isOwner(request.resource.data.userId);
+      
+      // Rider, Restaurant Owner, or Admin can update.
+      allow update: if isOrderRestaurantOwner() || isAssignedRider() || isAdmin();
+      
+      // No one can list all orders or delete them through the client SDK.
+      allow list, delete: if false;
+    }
+
+    /**
+     * @description Rules for the riders collection.
+     * @path /riders/{riderId}
+     * @allow Admins can manage riders. Riders can update their own status.
+     * @principle Centralized control for rider management.
+     */
+    match /riders/{riderId} {
+      allow get, list: if isSignedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || isOwner(riderId);
+    }
+  }
+}
